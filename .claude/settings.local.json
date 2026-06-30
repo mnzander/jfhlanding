@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($node = \\(Get-Command node -ErrorAction SilentlyContinue\\).Source; $npx = \\(Get-Command npx -ErrorAction SilentlyContinue\\).Source; $git = \\(Get-Command git -ErrorAction SilentlyContinue\\).Source; \"node: $node\"; \"npx: $npx\"; \"git: $git\"; \"claude skills dir exists: \" + \\(Test-Path \"$env:USERPROFILE\\\\.claude\\\\skills\"\\))",
+      "PowerShell($tmp = Join-Path $env:TEMP \"gsap-skills-install\"; $dest = \"$env:USERPROFILE\\\\.claude\\\\skills\"; New-Item -ItemType Directory -Force -Path $dest | Out-Null; Get-ChildItem \"$tmp\\\\skills\" -Directory | ForEach-Object { Copy-Item -Recurse -Force $_.FullName \\(Join-Path $dest $_.Name\\) }; \"---INSTALLED SKILLS---\"; Get-ChildItem $dest -Directory | Select-Object Name)",
+      "PowerShell($tmp = Join-Path $env:TEMP \"gsap-skills-install\"; Remove-Item -Recurse -Force $tmp; \"Limpieza completada\")",
+      "PowerShell(\"---\")",
+      "PowerShell(Add-Type -AssemblyName System.Drawing; foreach \\($f in @\\(\"logo-jfh.png\",\"jfh-logo.jpg\",\"jfh-logo-dark.jpg\"\\)\\) { $p = Join-Path \\(Get-Location\\) $f; $img = [System.Drawing.Image]::FromFile\\($p\\); $hasAlpha = \\($img.PixelFormat -band [System.Drawing.Imaging.PixelFormat]::Alpha\\) -ne 0; \"$f : $\\($img.Width\\)x$\\($img.Height\\)  PixelFormat=$\\($img.PixelFormat\\)  Alpha=$hasAlpha\"; $img.Dispose\\(\\) })",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(cp \"C:\\\\Users\\\\Ander.SERVIDOR-TCA\\\\Downloads\\\\2.png\" \"C:\\\\Users\\\\Ander.SERVIDOR-TCA\\\\Desktop\\\\ANDER\\\\PROGRAMACIÓN\\\\JFH WEB\\\\executive-management.png\" && echo \"copied\")",
+      "WebFetch(domain:dala.craftedbygc.com)",
+      "PowerShell(Add-Type -AssemblyName System.Drawing; $img = [System.Drawing.Image]::FromFile\\(\"C:\\\\Users\\\\Ander.SERVIDOR-TCA\\\\Desktop\\\\ANDER\\\\PROGRAMACIÓN\\\\JFH WEB - 21\\\\logo-jfh.png\"\\); \"PixelFormat: $\\($img.PixelFormat\\)\"; \"Size: $\\($img.Width\\)x$\\($img.Height\\)\"; $c1 = \\([System.Drawing.Bitmap]$img\\).GetPixel\\(0,0\\); \"Corner\\(0,0\\): A=$\\($c1.A\\) R=$\\($c1.R\\) G=$\\($c1.G\\) B=$\\($c1.B\\)\"; $c2 = \\([System.Drawing.Bitmap]$img\\).GetPixel\\($img.Width-1,$img.Height-1\\); \"Corner\\(br\\): A=$\\($c2.A\\) R=$\\($c2.R\\) G=$\\($c2.G\\) B=$\\($c2.B\\)\"; $img.Dispose\\(\\))",
+      "Bash(mkdir -p \"/c/Users/Ander.SERVIDOR-TCA/Desktop/ANDER/PROGRAMACIÓN/JFH WEB - 21/fonts\" && cp \"/c/Users/Ander.SERVIDOR-TCA/AppData/Local/Temp/AnticDidone-Regular.ttf\" \"/c/Users/Ander.SERVIDOR-TCA/Desktop/ANDER/PROGRAMACIÓN/JFH WEB - 21/fonts/AnticDidone-Regular.ttf\")"
+    ]
+  }
+}
