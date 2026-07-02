@@ -238,9 +238,200 @@
       <span class="footer__divider"></span>
       <div class="footer__bottom">
         <span>© 2026 JFH Capital. Todos los derechos reservados.</span>
+        <div class="footer__policy-links">
+          <a href="#" id="open-privacy">Política de Privacidad</a>
+          <span class="footer__policy-separator">|</span>
+          <a href="#" id="open-cookies-policy">Política de Cookies</a>
+          <span class="footer__policy-separator">|</span>
+          <a href="#" id="open-cookie-settings">Configurar Cookies</a>
+        </div>
       </div>
     </div>
   </footer>
+
+  <!-- ===================== COOKIE CONSENT BANNER ===================== -->
+  <div id="cookie-banner" class="cookie-banner" aria-hidden="true">
+    <div class="cookie-banner__inner">
+      <div class="cookie-banner__content">
+        <h4 class="cookie-banner__title">Consentimiento de cookies</h4>
+        <p class="cookie-banner__text">
+          Utilizamos cookies propias y de terceros para analizar nuestros servicios y mostrarte publicidad relacionada con tus preferencias en base a un perfil elaborado a partir de tus hábitos de navegación. Puedes aceptar las cookies pulsando "Aceptar", configurarlas o rechazar su uso pulsando <button type="button" id="cookie-banner-link-config" class="cookie-banner__link-btn">"Configurar"</button>.
+        </p>
+      </div>
+      <div class="cookie-banner__actions">
+        <button type="button" id="cookie-accept-all" class="cookie-btn cookie-btn--primary">Aceptar</button>
+        <button type="button" id="cookie-reject-all" class="cookie-btn cookie-btn--secondary">Rechazar</button>
+        <button type="button" id="cookie-configure" class="cookie-btn cookie-btn--tertiary">Configurar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== COOKIE CONFIG MODAL ===================== -->
+  <div id="cookie-config-modal" class="cookie-modal" aria-hidden="true" role="dialog" aria-labelledby="cookie-config-title">
+    <div class="cookie-modal__overlay"></div>
+    <div class="cookie-modal__container">
+      <header class="cookie-modal__header">
+        <h3 id="cookie-config-title" class="cookie-modal__title">Configuración de Cookies</h3>
+        <button type="button" class="cookie-modal__close" aria-label="Cerrar modal">&times;</button>
+      </header>
+      <div class="cookie-modal__body">
+        <p class="cookie-modal__intro">
+          Selecciona qué tipos de cookies permites utilizar en este sitio web. Las cookies necesarias siempre están activas para asegurar el funcionamiento básico.
+        </p>
+        
+        <div class="cookie-modal__options">
+          <!-- Necesarias -->
+          <div class="cookie-option-card">
+            <div class="cookie-option-card__info">
+              <span class="cookie-option-card__title">Cookies Técnicas / Necesarias</span>
+              <p class="cookie-option-card__desc">Son imprescindibles para el correcto funcionamiento del sitio web, permitiendo la navegación y el uso de sus opciones o servicios.</p>
+            </div>
+            <div class="cookie-switch-wrapper">
+              <span class="cookie-switch-status">Siempre activas</span>
+              <input type="checkbox" id="cookie-opt-necessary" checked disabled class="cookie-switch-input">
+              <label for="cookie-opt-necessary" class="cookie-switch-label cookie-switch-label--disabled"></label>
+            </div>
+          </div>
+
+          <!-- Analíticas -->
+          <div class="cookie-option-card">
+            <div class="cookie-option-card__info">
+              <span class="cookie-option-card__title">Cookies de Análisis / Estadísticas</span>
+              <p class="cookie-option-card__desc">Nos permiten cuantificar el número de usuarios y realizar la medición y análisis estadístico de la utilización que hacen los usuarios de nuestra web para mejorar el servicio.</p>
+            </div>
+            <div class="cookie-switch-wrapper">
+              <input type="checkbox" id="cookie-opt-analytical" class="cookie-switch-input">
+              <label for="cookie-opt-analytical" class="cookie-switch-label"></label>
+            </div>
+          </div>
+
+          <!-- Publicitarias -->
+          <div class="cookie-option-card">
+            <div class="cookie-option-card__info">
+              <span class="cookie-option-card__title">Cookies Publicitarias / Marketing</span>
+              <p class="cookie-option-card__desc">Almacenan información del comportamiento de los usuarios obtenida a través de la observación continuada de sus hábitos de navegación, permitiendo desarrollar un perfil específico para mostrar publicidad relacionada con el mismo.</p>
+            </div>
+            <div class="cookie-switch-wrapper">
+              <input type="checkbox" id="cookie-opt-marketing" class="cookie-switch-input">
+              <label for="cookie-opt-marketing" class="cookie-switch-label"></label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="cookie-modal__footer">
+        <button type="button" id="cookie-save-settings" class="cookie-btn cookie-btn--primary">Guardar configuración</button>
+        <button type="button" id="cookie-accept-all-config" class="cookie-btn cookie-btn--secondary">Aceptar todas</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ===================== POLICIES MODAL ===================== -->
+  <div id="policy-modal" class="cookie-modal" aria-hidden="true" role="dialog" aria-labelledby="policy-modal-title">
+    <div class="cookie-modal__overlay"></div>
+    <div class="cookie-modal__container cookie-modal__container--policy">
+      <header class="cookie-modal__header">
+        <div class="policy-tabs">
+          <button type="button" id="tab-privacy" class="policy-tab is-active" data-tab="privacy-content">Política de Privacidad</button>
+          <button type="button" id="tab-cookies" class="policy-tab" data-tab="cookies-content">Política de Cookies</button>
+        </div>
+        <button type="button" class="cookie-modal__close" aria-label="Cerrar modal">&times;</button>
+      </header>
+      <div class="cookie-modal__body">
+        
+        <!-- Pestaña Privacidad -->
+        <div id="privacy-content" class="policy-tab-content is-visible">
+          <h3 class="policy-title">Política de Privacidad</h3>
+          <p>
+            En <strong>JFH Capital</strong> nos tomamos muy en serio la privacidad y protección de los datos de nuestros usuarios. A continuación se detalla cómo recopilamos, utilizamos y protegemos la información personal.
+          </p>
+          
+          <h4>1. Responsable del tratamiento</h4>
+          <p>
+            El responsable del tratamiento de los datos recopilados en este sitio web es JFH Capital, con domicilio social en España y correo electrónico de contacto: <a href="mailto:info@jfhcapital.com">info@jfhcapital.com</a>.
+          </p>
+
+          <h4>2. Datos que recopilamos</h4>
+          <p>
+            Únicamente recopilamos la información que nos facilita de manera voluntaria, como por ejemplo a través de correos electrónicos de contacto, así como la información de navegación técnica obtenida a través de cookies de análisis (previo consentimiento).
+          </p>
+
+          <h4>3. Finalidad del tratamiento</h4>
+          <p>
+            Tratamos sus datos personales con las siguientes finalidades:
+          </p>
+          <ul>
+            <li>Gestionar y responder a sus consultas, solicitudes de información o contacto.</li>
+            <li>Analizar la experiencia de navegación de los usuarios para mejorar la funcionalidad y la calidad de nuestro sitio web.</li>
+            <li>En caso de que lo autorice, mostrarle publicidad adaptada a sus intereses.</li>
+          </ul>
+
+          <h4>4. Legitimación del tratamiento</h4>
+          <p>
+            La base legal para el tratamiento de sus datos es el consentimiento explícito prestado al rellenar los datos de contacto o al aceptar la configuración de cookies correspondiente.
+          </p>
+
+          <h4>5. Conservación de los datos</h4>
+          <p>
+            Los datos personales proporcionados se conservarán durante el tiempo estrictamente necesario para cumplir con las finalidades descritas, o hasta que solicite su supresión, siempre y cuando no exista una obligación legal de retención.
+          </p>
+
+          <h4>6. Destinatarios de los datos</h4>
+          <p>
+            No se cederán datos a terceros salvo obligación legal o cuando sea estrictamente necesario para la prestación de servicios específicos (como proveedores de alojamiento o analítica web de confianza bajo estrictos acuerdos de confidencialidad).
+          </p>
+
+          <h4>7. Sus derechos</h4>
+          <p>
+            Tiene derecho a acceder, rectificar, limitar el tratamiento, portar o suprimir sus datos en cualquier momento enviando un correo electrónico a <a href="mailto:info@jfhcapital.com">info@jfhcapital.com</a>, acompañando una copia de su documento de identidad para verificar su titularidad. También puede presentar una reclamación ante la Agencia Española de Protección de Datos (AEPD).
+          </p>
+        </div>
+
+        <!-- Pestaña Cookies -->
+        <div id="cookies-content" class="policy-tab-content">
+          <h3 class="policy-title">Política de Cookies</h3>
+          <p>
+            Este sitio web utiliza cookies propias y de terceros para recopilar información técnica que facilite la navegación y analice los hábitos de navegación para ofrecer una mejor experiencia de usuario.
+          </p>
+          
+          <h4>1. ¿Qué es una cookie?</h4>
+          <p>
+            Una cookie es un pequeño archivo de texto que se descarga en su navegador al acceder a determinadas páginas web. Permite a una página web, entre otras cosas, almacenar y recuperar información sobre los hábitos de navegación de un usuario o de su equipo.
+          </p>
+
+          <h4>2. Tipos de cookies utilizadas</h4>
+          <ul>
+            <li>
+              <strong>Cookies Técnicas (Necesarias):</strong> Son aquellas que permiten al usuario la navegación a través de la página web y la utilización de las diferentes opciones o servicios que en ella existen. Son estrictamente necesarias y no pueden desactivarse.
+            </li>
+            <li>
+              <strong>Cookies de Análisis (Analíticas):</strong> Son aquellas que, tratadas por nosotros o por terceros, nos permiten cuantificar el número de usuarios y realizar la medición y análisis estadístico de la utilización que hacen del servicio ofertado. Para ello se analiza su navegación en nuestra página web con el fin de introducir mejoras.
+            </li>
+            <li>
+              <strong>Cookies Publicitarias (Marketing):</strong> Son aquellas que almacenan información del comportamiento de los usuarios obtenida a través de la observación continuada de sus hábitos de navegación, lo que permite desarrollar un perfil específico para mostrar publicidad en función del mismo.
+            </li>
+          </ul>
+
+          <h4>3. Cómo configurar o deshabilitar sus cookies</h4>
+          <p>
+            Puede retirar su consentimiento o modificar sus preferencias en cualquier momento a través del panel de configuración accesible desde el enlace "Configurar Cookies" en el pie de página de esta web.
+          </p>
+          <p>
+            Asimismo, la mayoría de los navegadores web permiten gestionar las cookies. Puede configurar su navegador para aceptar o rechazar todas las cookies, o para que le notifique cuándo se descarga una cookie. Puede consultar cómo hacerlo en las opciones de ayuda de su navegador:
+          </p>
+          <ul>
+            <li><a href="https://support.google.com/chrome/answer/95647?hl=es" target="_blank" rel="noopener">Google Chrome</a></li>
+            <li><a href="https://support.mozilla.org/es/kb/habilitar-y-deshabilitar-cookies-sitios-web-rastrear-preferencias" target="_blank" rel="noopener">Mozilla Firefox</a></li>
+            <li><a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="noopener">Apple Safari</a></li>
+            <li><a href="https://support.microsoft.com/es-es/microsoft-edge/eliminar-y-administrar-las-cookies-168dab11-0753-043d-7c16-ede5947fc64d" target="_blank" rel="noopener">Microsoft Edge</a></li>
+          </ul>
+        </div>
+
+      </div>
+      <footer class="cookie-modal__footer">
+        <button type="button" class="cookie-btn cookie-btn--primary policy-modal-close-btn">Cerrar</button>
+      </footer>
+    </div>
+  </div>
 
   <!-- GSAP desde CDN -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>

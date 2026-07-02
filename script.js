@@ -498,3 +498,255 @@ window.addEventListener('load', () => {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
   setTimeout(refresh, 400);
 });
+
+/* ============================================================
+   COOKIE CONSENT & PREFERENCES SYSTEM
+   ============================================================ */
+(function cookieConsentSystem() {
+  const COOKIE_KEY = 'jfh_cookie_consent';
+
+  const banner = document.getElementById('cookie-banner');
+  const configModal = document.getElementById('cookie-config-modal');
+  const policyModal = document.getElementById('policy-modal');
+
+  // Banner buttons
+  const btnAcceptAll = document.getElementById('cookie-accept-all');
+  const btnRejectAll = document.getElementById('cookie-reject-all');
+  const btnConfigureBanner = document.getElementById('cookie-configure');
+  const btnBannerTextConfigure = document.getElementById('cookie-banner-link-config');
+
+  // Config modal buttons & switches
+  const btnSaveSettings = document.getElementById('cookie-save-settings');
+  const btnAcceptAllConfig = document.getElementById('cookie-accept-all-config');
+  const modalCloseButtons = document.querySelectorAll('.cookie-modal__close');
+  const optAnalytical = document.getElementById('cookie-opt-analytical');
+  const optMarketing = document.getElementById('cookie-opt-marketing');
+
+  // Footer & policy open buttons
+  const btnOpenPrivacy = document.getElementById('open-privacy');
+  const btnOpenCookies = document.getElementById('open-cookies-policy');
+  const btnOpenSettings = document.getElementById('open-cookie-settings');
+  const btnClosePolicy = document.querySelector('.policy-modal-close-btn');
+
+  // Policy Tabs
+  const tabButtons = document.querySelectorAll('.policy-tab');
+  const tabContents = document.querySelectorAll('.policy-tab-content');
+
+  // Check consent on load
+  function init() {
+    const consent = getConsent();
+    if (!consent) {
+      // Smooth display after a brief delay
+      setTimeout(() => {
+        if (banner) {
+          banner.classList.add('is-visible');
+          banner.setAttribute('aria-hidden', 'false');
+        }
+      }, 1000);
+    } else {
+      applyConsent(consent);
+    }
+    setupEventListeners();
+  }
+
+  // Get consent state from localStorage
+  function getConsent() {
+    try {
+      const stored = localStorage.getItem(COOKIE_KEY);
+      return stored ? JSON.parse(stored) : null;
+    } catch (e) {
+      console.error('Error reading localStorage for cookies:', e);
+      return null;
+    }
+  }
+
+  // Save consent state to localStorage
+  function saveConsent(consent) {
+    try {
+      localStorage.setItem(COOKIE_KEY, JSON.stringify(consent));
+      applyConsent(consent);
+    } catch (e) {
+      console.error('Error saving localStorage for cookies:', e);
+    }
+  }
+
+  // Apply consent settings (dispatch events, enable/disable tracking, etc.)
+  function applyConsent(consent) {
+    console.log('JFH Capital: Aplicando preferencias de cookies:', consent);
+    
+    // Dispatch custom event for potential extensions or analytic plugins
+    window.dispatchEvent(new CustomEvent('jfhCookieConsentApplied', { detail: consent }));
+  }
+
+  // Helper to open a modal
+  function openModal(modal) {
+    if (!modal) return;
+    modal.classList.add('is-visible');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden'; // Prevent background scrolling
+  }
+
+  // Helper to close a modal
+  function closeModal(modal) {
+    if (!modal) return;
+    modal.classList.remove('is-visible');
+    modal.setAttribute('aria-hidden', 'true');
+    
+    // Restore body scroll only if no other modal is visible
+    const anyModalOpen = Array.from(document.querySelectorAll('.cookie-modal'))
+      .some(m => m.classList.contains('is-visible'));
+    if (!anyModalOpen) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  // Setup policy tabs switching
+  function switchTab(tabId) {
+    tabButtons.forEach(btn => {
+      const active = btn.getAttribute('data-tab') === tabId;
+      btn.classList.toggle('is-active', active);
+    });
+    tabContents.forEach(content => {
+      const active = content.id === tabId;
+      content.classList.toggle('is-visible', active);
+    });
+  }
+
+  function setupEventListeners() {
+    // 1. Banner actions
+    if (btnAcceptAll) {
+      btnAcceptAll.addEventListener('click', () => {
+        saveConsent({ necessary: true, analytical: true, marketing: true });
+        if (banner) {
+          banner.classList.remove('is-visible');
+          banner.setAttribute('aria-hidden', 'true');
+        }
+      });
+    }
+
+    if (btnRejectAll) {
+      btnRejectAll.addEventListener('click', () => {
+        saveConsent({ necessary: true, analytical: false, marketing: false });
+        if (banner) {
+          banner.classList.remove('is-visible');
+          banner.setAttribute('aria-hidden', 'true');
+        }
+      });
+    }
+
+    const openConfigHandler = () => {
+      // Sync checkbox states with current stored consent
+      const consent = getConsent() || { necessary: true, analytical: false, marketing: false };
+      if (optAnalytical) optAnalytical.checked = !!consent.analytical;
+      if (optMarketing) optMarketing.checked = !!consent.marketing;
+      openModal(configModal);
+    };
+
+    if (btnConfigureBanner) {
+      btnConfigureBanner.addEventListener('click', openConfigHandler);
+    }
+    if (btnBannerTextConfigure) {
+      btnBannerTextConfigure.addEventListener('click', openConfigHandler);
+    }
+
+    // 2. Preferences modal actions
+    if (btnSaveSettings) {
+      btnSaveSettings.addEventListener('click', () => {
+        const consent = {
+          necessary: true,
+          analytical: optAnalytical ? optAnalytical.checked : false,
+          marketing: optMarketing ? optMarketing.checked : false
+        };
+        saveConsent(consent);
+        closeModal(configModal);
+        if (banner) {
+          banner.classList.remove('is-visible');
+          banner.setAttribute('aria-hidden', 'true');
+        }
+      });
+    }
+
+    if (btnAcceptAllConfig) {
+      btnAcceptAllConfig.addEventListener('click', () => {
+        saveConsent({ necessary: true, analytical: true, marketing: true });
+        closeModal(configModal);
+        if (banner) {
+          banner.classList.remove('is-visible');
+          banner.setAttribute('aria-hidden', 'true');
+        }
+      });
+    }
+
+    // 3. Footer policy triggers
+    if (btnOpenPrivacy) {
+      btnOpenPrivacy.addEventListener('click', (e) => {
+        e.preventDefault();
+        switchTab('privacy-content');
+        openModal(policyModal);
+      });
+    }
+
+    if (btnOpenCookies) {
+      btnOpenCookies.addEventListener('click', (e) => {
+        e.preventDefault();
+        switchTab('cookies-content');
+        openModal(policyModal);
+      });
+    }
+
+    if (btnOpenSettings) {
+      btnOpenSettings.addEventListener('click', (e) => {
+        e.preventDefault();
+        const consent = getConsent() || { necessary: true, analytical: false, marketing: false };
+        if (optAnalytical) optAnalytical.checked = !!consent.analytical;
+        if (optMarketing) optMarketing.checked = !!consent.marketing;
+        openModal(configModal);
+      });
+    }
+
+    // 4. Modal closing mechanics
+    modalCloseButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        closeModal(configModal);
+        closeModal(policyModal);
+      });
+    });
+
+    if (btnClosePolicy) {
+      btnClosePolicy.addEventListener('click', () => {
+        closeModal(policyModal);
+      });
+    }
+
+    // Close on overlay click
+    document.querySelectorAll('.cookie-modal__overlay').forEach(overlay => {
+      overlay.addEventListener('click', () => {
+        closeModal(configModal);
+        closeModal(policyModal);
+      });
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal(configModal);
+        closeModal(policyModal);
+      }
+    });
+
+    // Wire policy modal tabs switching
+    tabButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const targetTab = button.getAttribute('data-tab');
+        switchTab(targetTab);
+      });
+    });
+  }
+
+  // Start initialization
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
